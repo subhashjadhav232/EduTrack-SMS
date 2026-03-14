@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduTrack SMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="header">
+  <div class="logo"><span>■</span> EduTrack SMS</div>
+  <nav>
+    <button class="nb on" onclick="go('dash',0)">Dashboard</button>
+    <button class="nb" onclick="go('list',1)">Students</button>
+    <button class="nb" onclick="go('add',2)">+ Add</button>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <div id="dash" class="sec on">
+    <h1>Dashboard</h1>
+    <div class="stats">
+      <div class="scard"><div class="num" id="dTotal">0</div><div class="lbl">Total Students</div></div>
+      <div class="scard"><div class="num" id="dAvg">—</div><div class="lbl">Avg Grade</div></div>
+      <div class="scard"><div class="num" id="dTop">—</div><div class="lbl">Top Student</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:12px">Recent Students</div>
+      <table>
+        <thead>
+        <tr><th>Name</th><th>Class</th><th>Grade</th></tr>
+        </thead>
+        <tbody id="dTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="list" class="sec">
+    <h1>All Students</h1>
+    <div class="toolbar">
+      <input id="srch" type="text" placeholder="Search by name..." oninput="render()"/>
+      <select id="fcls" onchange="render()">
+        <option value="">All Classes</option>
+        <option>10-A</option><option>10-B</option><option>11-A</option><option>11-B</option><option>12-A</option>
+      </select>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+        <tr><th>#</th><th>Name</th><th>Roll</th><th>Class</th><th>Grade</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="lTbody"></tbody>
+      </table>
+      <div id="emptyMsg" class="empty">No students found.</div>
+    </div>
+  </div>
+
+  <div id="add" class="sec">
+    <h1 id="fTitle">Add Student</h1>
+    <div class="card" style="max-width:560px">
+      <input type="hidden" id="eid"/>
+      <div class="form-grid">
+        <div class="field"><label>Full Name</label><input id="fn"></div>
+        <div class="field"><label>Roll Number</label><input id="fr"></div>
+        <div class="field">
+          <label>Class</label>
+          <select id="fc">
+            <option>10-A</option><option>10-B</option>
+            <option>11-A</option><option>11-B</option>
+            <option>12-A</option>
+          </select>
+        </div>
+        <div class="field"><label>Grade (%)</label><input id="fg" type="number"></div>
+        <div class="field full"><label>Email</label><input id="fe" type="email"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-p" onclick="save()">Save Student</button>
+        <button class="btn-g" onclick="clr()">Clear</button>
+      </div>
+
+      <div id="fmsg" class="msg"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
